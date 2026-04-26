@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('reports', function (Blueprint $table) {
+            $table->boolean('is_archived')->default(false)->after('status');
+            $table->text('tanggapan')->nullable()->after('is_archived');
+            $table->timestamp('ditanggapi_at')->nullable()->after('tanggapan');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('reports', function (Blueprint $table) {
+            $table->dropColumn(['is_archived', 'tanggapan', 'ditanggapi_at']);
+        });
+    }
+};
